@@ -1,0 +1,7 @@
+{
+  "name": "AI Meme Viral Generator",
+  "description": "An AI-powered meme generator with Hindi and English support, trending topics, and automated viral content creation using Gemini AI and high-quality image generation.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
