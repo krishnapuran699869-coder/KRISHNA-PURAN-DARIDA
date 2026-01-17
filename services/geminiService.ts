@@ -2,8 +2,6 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import { Language, MemeStyle, MemeTone, AspectRatio } from "../types";
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || '' });
-
 export const generateMemeContent = async (
   topic: string, 
   lang: Language, 
@@ -11,6 +9,7 @@ export const generateMemeContent = async (
   tone: MemeTone,
   ratio: AspectRatio
 ) => {
+  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
   const model = 'gemini-3-flash-preview';
   
   const prompt = `
@@ -54,8 +53,8 @@ export const generateMemeContent = async (
 };
 
 export const generateMemeImage = async (prompt: string, ratio: AspectRatio) => {
+  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
   const response = await ai.models.generateContent({
-    // Using gemini-2.5-flash-image for standard generation
     model: 'gemini-2.5-flash-image',
     contents: {
       parts: [{ text: `A high-quality, meme-style viral background image with NO TEXT: ${prompt}` }]
@@ -67,7 +66,7 @@ export const generateMemeImage = async (prompt: string, ratio: AspectRatio) => {
     }
   });
 
-  for (const part of response.candidates[0].content.parts) {
+  for (const part of response.candidates?.[0]?.content?.parts || []) {
     if (part.inlineData) {
       return `data:image/png;base64,${part.inlineData.data}`;
     }

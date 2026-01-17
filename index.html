@@ -32,7 +32,13 @@
         .bottom-nav {
             box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.5);
         }
-        /* Mobile-first scroll bar */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
         ::-webkit-scrollbar {
             width: 0px;
         }
